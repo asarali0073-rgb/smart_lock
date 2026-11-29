@@ -11,7 +11,11 @@ const nextConfig: NextConfig = {
     ],
   },
   // Admin photo uploads go through a server action.
-  experimental: { serverActions: { bodySizeLimit: '6mb' } },
+  experimental: {
+    serverActions: { bodySizeLimit: '6mb' },
+    // Limit build workers so static page generation stays within the memory budget.
+    cpus: 1,
+  },
 };
 
 export default nextConfig;
