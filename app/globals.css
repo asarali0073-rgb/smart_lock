@@ -640,8 +640,21 @@ button { font: inherit; cursor: pointer; }
 
 /* 3D hero lock */
 .hero-product { mix-blend-mode: normal; }
-.lock3d { position: absolute; inset: 0; }
+.lock3d { position: absolute; inset: 0; isolation: isolate; }
 .lock3d canvas { display: block; }
+.lock3d::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 9%;
+  width: 54%;
+  height: 84px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgb(232 201 142 / 26%) 0%, rgb(226 185 113 / 9%) 42%, transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+}
 
 /* Nav dropdown */
 .nav-item { position: relative; }

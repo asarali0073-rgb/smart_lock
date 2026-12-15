@@ -275,15 +275,7 @@ export default function Lock3D() {
     add(keyHole, 0, -1.62, 0.15);
     add(mesh(new THREE.BoxGeometry(0.02, 0.07, 0.03), glass), 0, -1.62, 0.17);
 
-    // display podium (does not rotate)
-    const podium = new THREE.Group();
-    podium.add(mesh(new THREE.CylinderGeometry(1.95, 2.05, 0.18, 80), gloss));
-    const podiumRing = mesh(new THREE.TorusGeometry(1.97, 0.025, 12, 100), ringMat);
-    podiumRing.rotation.x = Math.PI / 2;
-    podiumRing.position.y = 0.1;
-    podium.add(podiumRing);
-    podium.position.y = -2.25;
-    scene.add(podium);
+    // The lock floats freely — a grounding glow is handled in CSS under the canvas.
 
     // ---------- sizing ----------
     function resize() {
