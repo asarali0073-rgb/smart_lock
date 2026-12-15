@@ -43,6 +43,7 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© 2026 SecureLux. All rights reserved.</span>
+        <span>Developed by Muhammad Usman</span>
       </div>
     </footer>
   );
