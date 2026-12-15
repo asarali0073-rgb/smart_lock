@@ -30,7 +30,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
         <div className="pcard-actions">
           <Link href={`/products/${product.id}`} className="pbtn pbtn-line">View details</Link>
-          <AddToCart />
+          <AddToCart product={product} />
         </div>
       </div>
     </article>

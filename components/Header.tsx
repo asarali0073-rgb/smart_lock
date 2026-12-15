@@ -8,7 +8,7 @@ import { categories } from '@/lib/products';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const { itemCount } = useCart();
+  const { itemCount, openCart } = useCart();
   const close = () => setOpen(false);
 
   return (
@@ -52,10 +52,10 @@ export default function Header() {
         </nav>
         <div className="header-actions">
           <Link href="/products" aria-label="Browse and search products"><Search /></Link>
-          <Link href="/products" aria-label="Shopping bag">
+          <button type="button" className="bag-btn" onClick={openCart} aria-label={`Open cart, ${itemCount} items`}>
             <ShoppingBag />
-            <i aria-label={`${itemCount} items`}>{itemCount}</i>
-          </Link>
+            {itemCount > 0 && <i aria-hidden="true">{itemCount}</i>}
+          </button>
         </div>
       </header>
     </>

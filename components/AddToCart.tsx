@@ -3,13 +3,22 @@
 import { useState } from 'react';
 import { Check, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/components/CartContext';
+import type { Product } from '@/lib/products';
 
-export default function AddToCart({ className = 'pbtn pbtn-gold', label = 'Add to cart' }: { className?: string; label?: string }) {
+export default function AddToCart({
+  product,
+  className = 'pbtn pbtn-gold',
+  label = 'Add to cart',
+}: {
+  product: Pick<Product, 'id' | 'name' | 'price' | 'image'>;
+  className?: string;
+  label?: string;
+}) {
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
 
   function handleClick() {
-    addToCart();
+    addToCart({ id: product.id, name: product.name, price: product.price, image: product.image });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);
   }

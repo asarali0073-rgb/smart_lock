@@ -17,6 +17,9 @@ import {
 import ProductCard from '@/components/ProductCard';
 import { HeroLock, Reveal } from '@/components/Motion';
 import Lock3D from '@/components/Lock3D';
+import AccessOrb from '@/components/AccessOrb';
+import Stats from '@/components/Stats';
+import Faq from '@/components/Faq';
 import { getProducts } from '@/lib/db';
 
 export const revalidate = 60;
@@ -71,6 +74,8 @@ export default async function Home() {
         <div><Truck /><span><b>Delivery options</b><small>See details at checkout</small></span></div>
         <div><Headphones /><span><b>Here to help</b><small>Ask us on WhatsApp</small></span></div>
       </section>
+
+      <Stats />
 
       <section className="section collection" id="collection">
         <Reveal className="section-heading">
@@ -131,6 +136,26 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="section tech-section" aria-label="The secure core">
+        <Reveal className="tech-copy">
+          <p className="eyebrow gold">ENGINEERED TO REASSURE</p>
+          <h2>Security you can <em>feel.</em></h2>
+          <p>
+            Layered access, encrypted credentials and a resilient core — designed so entry
+            feels effortless while protection works quietly in the background. Move your
+            cursor over the model to explore it.
+          </p>
+          <ul className="tech-points">
+            <li><ShieldCheck size={16} aria-hidden="true" /> Encrypted fingerprint &amp; PIN storage</li>
+            <li><KeyRound size={16} aria-hidden="true" /> Multiple independent ways to enter</li>
+            <li><LockKeyhole size={16} aria-hidden="true" /> Mechanical backup on supported models</li>
+          </ul>
+        </Reveal>
+        <div className="tech-stage" aria-hidden="true">
+          <AccessOrb />
+        </div>
+      </section>
+
       <section className="quote-section">
         <Reveal className="story-quote">
           <div className="quote-mark"><Sparkles size={25} /></div>
@@ -143,6 +168,8 @@ export default async function Home() {
           <p>Customer stories will be shared here when verified feedback is available.</p>
         </div>
       </section>
+
+      <Faq />
 
       <section className="final-cta">
         <div>

@@ -45,7 +45,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ id: 
               ))}
             </ul>
             <div className="pd-actions">
-              <AddToCart className="pbtn pbtn-gold" />
+              <AddToCart product={product} className="pbtn pbtn-gold" />
               <a
                 className="pbtn pbtn-line"
                 href={whatsappLink(`Hello, I want to ask about the ${product.name}.`)}
