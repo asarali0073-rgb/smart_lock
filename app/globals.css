@@ -145,18 +145,29 @@ button { font: inherit; cursor: pointer; }
   align-items: center;
   overflow: hidden;
   isolation: isolate;
-  background: #101b16;
+  background: #07110b;
   color: #fff;
 }
 .hero-bg {
   position: absolute;
   z-index: -2;
-  inset: -2%;
+  inset: 0;
   background:
-    linear-gradient(90deg, rgb(5 15 10 / 93%) 0%, rgb(7 20 14 / 80%) 30%, rgb(9 21 15 / 22%) 54%, rgb(7 17 12 / 0%) 100%),
-    linear-gradient(0deg, rgb(4 13 9 / 30%), transparent 28%),
-    url('/hero-house.jpg') center 53% / cover,
-    url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=90') center 53% / cover;
+    radial-gradient(68% 58% at 74% 46%, rgb(232 201 142 / 15%) 0%, transparent 56%),
+    radial-gradient(135% 115% at 66% 26%, rgb(36 72 53 / 90%) 0%, rgb(15 33 23 / 96%) 44%, #06100a 80%),
+    linear-gradient(180deg, rgb(10 20 14 / 0%) 58%, rgb(4 10 7 / 72%) 100%);
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1px 1px at 18% 30%, rgb(232 201 142 / 35%) 50%, transparent 52%),
+    radial-gradient(1px 1px at 32% 68%, rgb(232 201 142 / 22%) 50%, transparent 52%),
+    radial-gradient(1px 1px at 61% 22%, rgb(255 255 255 / 18%) 50%, transparent 52%),
+    radial-gradient(1px 1px at 47% 84%, rgb(232 201 142 / 20%) 50%, transparent 52%);
+  opacity: .7;
+  pointer-events: none;
 }
 .hero::after {
   position: absolute;
