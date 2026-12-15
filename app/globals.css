@@ -9,6 +9,7 @@
   --cream: #f7f5ef;
   --muted: #747a72;
   --line: #e8e3d8;
+  --serif: 'Playfair Display', Georgia, serif;
 }
 
 * { box-sizing: border-box; }
